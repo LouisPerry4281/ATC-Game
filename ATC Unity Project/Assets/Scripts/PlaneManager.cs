@@ -1,5 +1,8 @@
 using System;
 using UnityEngine;
+using System;
+using System.Collections;
+using Random = UnityEngine.Random;
 
 public class PlaneManager : MonoBehaviour
 {
@@ -14,6 +17,48 @@ public class PlaneManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+    
+    //Ref planeData
+
+    [SerializeField] private Transform uiCanvas;
+    
+    [SerializeField] private GameObject planePrefab;
+
+    [SerializeField] private float xSpawnPoint, ySpawnPoint;
+
+    private void SpawnPlane()
+    {
+        Vector2 spawnPoint = GenerateRandomSpawnPoint();
+
+        print(spawnPoint);
+        
+        GameObject planeInstance = Instantiate(planePrefab, Vector3.zero, Quaternion.identity,  uiCanvas);
+        planeInstance.transform.localPosition = spawnPoint;
+    }
+
+    private Vector2 GenerateRandomSpawnPoint()
+    {
+        Vector2 spawnPoint = Vector2.zero;
+        
+        float randomYValue = Random.Range(-ySpawnPoint, ySpawnPoint);
+        int xSide = Random.Range(0, 2);
+
+        if (xSide == 1)
+            spawnPoint.x = xSpawnPoint;
+        else
+            spawnPoint.x = -xSpawnPoint;
+        
+        spawnPoint = new Vector2(spawnPoint.x, randomYValue);
+        return spawnPoint;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SpawnPlane();
         }
     }
 }

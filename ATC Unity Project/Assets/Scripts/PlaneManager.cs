@@ -23,6 +23,7 @@ public class PlaneManager : MonoBehaviour
     //Ref planeData
 
     [SerializeField] private Transform uiCanvas;
+    [SerializeField] private Transform l_LayoutGroup, r_LayoutGroup;
     
     [SerializeField] private GameObject planePrefab;
 
@@ -31,11 +32,14 @@ public class PlaneManager : MonoBehaviour
     private void SpawnPlane()
     {
         Vector2 spawnPoint = GenerateRandomSpawnPoint();
-
-        print(spawnPoint);
         
         GameObject planeInstance = Instantiate(planePrefab, Vector3.zero, Quaternion.identity,  uiCanvas);
-        planeInstance.transform.localPosition = spawnPoint;
+        //planeInstance.transform.localPosition = spawnPoint;
+        
+        if (spawnPoint.x > 0)
+            planeInstance.transform.SetParent(r_LayoutGroup);
+        else
+            planeInstance.transform.SetParent(l_LayoutGroup);
     }
 
     private Vector2 GenerateRandomSpawnPoint()

@@ -794,6 +794,14 @@ PrefabInstance:
       propertyPath: uiCanvas
       value: 
       objectReference: {fileID: 1400056816}
+    - target: {fileID: 5261658344922220760, guid: faceb6e3133ec9946b678307d52407f1, type: 3}
+      propertyPath: l_LayoutGroup
+      value: 
+      objectReference: {fileID: 3758118788020315873}
+    - target: {fileID: 5261658344922220760, guid: faceb6e3133ec9946b678307d52407f1, type: 3}
+      propertyPath: r_LayoutGroup
+      value: 
+      objectReference: {fileID: 3758118788020315872}
     - target: {fileID: 6332262408678128119, guid: faceb6e3133ec9946b678307d52407f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -936,6 +944,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71ec32b246325084da293e8a9dcfce85, type: 3}
+--- !u!224 &3758118788020315872 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4213459645224159168, guid: 71ec32b246325084da293e8a9dcfce85, type: 3}
+  m_PrefabInstance: {fileID: 3758118788020315871}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &3758118788020315873 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8294237259244028365, guid: 71ec32b246325084da293e8a9dcfce85, type: 3}
+  m_PrefabInstance: {fileID: 3758118788020315871}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

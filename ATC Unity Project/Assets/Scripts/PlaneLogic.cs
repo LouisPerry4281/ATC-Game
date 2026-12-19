@@ -5,6 +5,8 @@ public class PlaneLogic : MonoBehaviour
     private float lifeValue;
     private float t;
     private float lifeScale;
+
+    [SerializeField] GameObject Model;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,14 +17,15 @@ public class PlaneLogic : MonoBehaviour
 
     void LifeLength()
     {
-        lifeValue = Random.Range(13, 26);
+        lifeValue = Random.Range(5, 10);
         Invoke("PlaneLanding", lifeValue);
         
     }
     
     void PlaneLanding()
     {
-        print("plane landing");
+        GameObject planeModel = Instantiate(Model);
+        Destroy(planeModel, 5f);
         Destroy(this.gameObject);
     }
     

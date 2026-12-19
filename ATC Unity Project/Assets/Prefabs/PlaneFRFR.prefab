@@ -89,3 +89,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 380fb4cd0b092addb8b428c69eaaa9dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneLogic
+  Model: {fileID: 3570083888695100048, guid: 8a53586536400949994cd172cb59b877, type: 3}

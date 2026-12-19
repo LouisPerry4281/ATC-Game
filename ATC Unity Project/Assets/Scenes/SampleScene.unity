@@ -795,6 +795,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1400056816}
     - target: {fileID: 5261658344922220760, guid: faceb6e3133ec9946b678307d52407f1, type: 3}
+      propertyPath: planePrefab
+      value: 
+      objectReference: {fileID: 6836855112179056675, guid: 5127a4d354ab9c749801269a5f4fe7bc, type: 3}
+    - target: {fileID: 5261658344922220760, guid: faceb6e3133ec9946b678307d52407f1, type: 3}
       propertyPath: l_LayoutGroup
       value: 
       objectReference: {fileID: 3758118788020315873}
@@ -938,6 +942,10 @@ PrefabInstance:
     - target: {fileID: 7964909134131053432, guid: 71ec32b246325084da293e8a9dcfce85, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441521829303901685, guid: 71ec32b246325084da293e8a9dcfce85, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

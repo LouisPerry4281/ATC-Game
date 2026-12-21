@@ -17,17 +17,27 @@ public class RunwayManager : MonoBehaviour
         }
     }
 
+    private GameObject planeOnRunway;
+    
     private bool isPlaneInQueue = false;
     
-    public void LandPlane()
+    public void LandPlane(bool isRightSide)
     {
-        
+        if (isPlaneInQueue)
+            PlaneCrash();
+
+        isPlaneInQueue = true;
     }
 
-    private void ParkPlane()
+    public void ParkPlane()
     {
+        planeOnRunway = null;
         
+        isPlaneInQueue = false;
     }
-    
-    
+
+    private void PlaneCrash()
+    {
+        Destroy(planeOnRunway);
+    }
 }

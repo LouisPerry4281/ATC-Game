@@ -7,6 +7,9 @@ public class PlaneLogic : MonoBehaviour
     private float t;
     private float lifeScale;
 
+    private bool MenuOpen = false;
+    private bool PlaneHolding = false;
+
     [SerializeField] private GameObject button;
     
     private Transform planeIconTransform;
@@ -30,7 +33,11 @@ public class PlaneLogic : MonoBehaviour
     
     void PlaneLanding()
     {
-        Destroy(this.gameObject);
+        if (!PlaneHolding)
+        {
+            Destroy(this.gameObject);
+        }
+
     }
     
 
@@ -44,16 +51,32 @@ public class PlaneLogic : MonoBehaviour
     public void Menu()
     {
         print("menu goat");
-        button.SetActive(true);
-        if (transform.parent.gameObject.name == "L Layout Group")
+        if (!MenuOpen)
         {
-            button.transform.position = new Vector3(button.transform.position.x + 200, button.transform.position.y, button.transform.position.z);
+            button.SetActive(true);
+            if (transform.parent.gameObject.name == "L Layout Group") //turn into a bool to determine right or left to pass into louis runway manager script
+            {
+                button.transform.position = new Vector3(button.transform.position.x + 200, button.transform.position.y, button.transform.position.z);
+            }
+            else
+            {
+                button.transform.position = new Vector3(button.transform.position.x - 200, button.transform.position.y, button.transform.position.z);
+            }
+
+            MenuOpen = true;
         }
         else
         {
-            button.transform.position = new Vector3(button.transform.position.x - 200, button.transform.position.y, button.transform.position.z);
+            button.SetActive(false);
+            MenuOpen = false;
         }
+
         
+    }
+
+    public void HoldPlane()
+    {
+        PlaneHolding = true;
     }
     
 }

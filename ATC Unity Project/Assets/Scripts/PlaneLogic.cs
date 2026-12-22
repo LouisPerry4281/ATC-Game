@@ -7,6 +7,7 @@ public class PlaneLogic : MonoBehaviour
     private float t;
     private float lifeScale;
 
+    private bool isRightSide;
     private bool MenuOpen = false;
     private bool PlaneHolding = false;
 
@@ -35,6 +36,7 @@ public class PlaneLogic : MonoBehaviour
     {
         if (!PlaneHolding)
         {
+            RunwayManager.instance.LandPlane(isRightSide);
             Destroy(this.gameObject);
         }
 
@@ -56,13 +58,15 @@ public class PlaneLogic : MonoBehaviour
             button.SetActive(true);
             if (transform.parent.gameObject.name == "L Layout Group") //turn into a bool to determine right or left to pass into louis runway manager script
             {
+                isRightSide = false;
                 button.transform.position = new Vector3(button.transform.position.x + 200, button.transform.position.y, button.transform.position.z);
             }
             else
             {
+                isRightSide = true;
                 button.transform.position = new Vector3(button.transform.position.x - 200, button.transform.position.y, button.transform.position.z);
             }
-
+            
             MenuOpen = true;
         }
         else

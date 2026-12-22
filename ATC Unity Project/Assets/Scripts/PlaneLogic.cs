@@ -21,7 +21,6 @@ public class PlaneLogic : MonoBehaviour
     void Start()
     {
         planeIconTransform = GetComponentInChildren<Image>().transform;
-        print(planeIconTransform.name);
         CheckSide();
         LifeLength();
     }

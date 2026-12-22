@@ -25,9 +25,6 @@ public class RunwayManager : MonoBehaviour
     
     public void LandPlane(bool isRightSide)
     {
-        if (isPlaneInQueue)
-            PlaneCrash();
-        
         GameObject planeModelInstance = Instantiate(planeModelPrefab, new Vector3(100, 100, 100), Quaternion.identity);
 
         print(isRightSide);
@@ -35,26 +32,35 @@ public class RunwayManager : MonoBehaviour
         if (isRightSide)
         {
             planeModelInstance.GetComponent<Animator>().Play("RightLanding");
-            print("isRight");
         }
         else
         {
             planeModelInstance.GetComponent<Animator>().Play("LeftLanding");
-            print("isLeft");
         }
+        
+        if (isPlaneInQueue)
+            PlaneCrash(planeModelInstance);
 
+        planeOnRunway = planeModelInstance;
+        
         isPlaneInQueue = true;
     }
 
     public void ParkPlane()
     {
+        Destroy(planeOnRunway);
         planeOnRunway = null;
         
         isPlaneInQueue = false;
     }
 
-    private void PlaneCrash()
+    private void PlaneCrash(GameObject planeToCrash)
     {
+        print("Plane Crashed");
+        Destroy(planeToCrash);
         Destroy(planeOnRunway);
+        
+        planeOnRunway = null;
+        isPlaneInQueue = false;
     }
 }
